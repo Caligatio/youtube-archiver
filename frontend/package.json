@@ -18,7 +18,7 @@
   },
   "homepage": "https://github.com/Caligatio/youtube-archiver#readme",
   "devDependencies": {
-    "eslint": "^10.9.0",
+    "eslint": "^10.16.0",
     "globals": "^17.11.0",
     "prettier": "^3.9.6"
   },
