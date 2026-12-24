@@ -12,8 +12,8 @@ from typing import Any
 
 from janus import Queue
 from yt_dlp import YoutubeDL
-from yt_dlp.postprocessor.ffmpeg import FFmpegMergerPP, encodeArgument, prepend_extension
-from yt_dlp.utils import encodeFilename, sanitize_filename
+from yt_dlp.postprocessor.ffmpeg import FFmpegMergerPP
+from yt_dlp.utils import prepend_extension, sanitize_filename
 
 from .custom_types import DownloadedUpdate, DownloadingUpdate, DownloadResult, UpdateMessage, UpdateStatusCode
 
@@ -153,7 +153,7 @@ def _ffmpeg_monkey_patch(
             if self.get_audio_codec(requested_format["filepath"]) != "aac":
                 # Assuming we're using FFmpeg here.  If the Fraunhofer FDK AAC codec is available, prefer it
                 encoders_output = run(
-                    [encodeFilename(self.executable), encodeArgument("-encoders")], capture_output=True, check=True
+                    [self.executable, "-encoders"], capture_output=True, check=True
                 )
                 encoder = "libfdk_aac" if encoders_output.stdout.find(b"libfdk_aac") != -1 else "aac"
                 args.extend([f"-c:a:{audio_stream_idx}", encoder, f"-q:a:{audio_stream_idx}", str(quality)])
@@ -163,7 +163,7 @@ def _ffmpeg_monkey_patch(
 
     self.to_screen(f'Merging formats into "{filename}"')
     self.run_ffmpeg_multiple_files(info["__files_to_merge"], temp_filename, args)
-    os.rename(encodeFilename(temp_filename), encodeFilename(filename))
+    os.rename(temp_filename, filename)
     return info["__files_to_merge"], info
 
 
